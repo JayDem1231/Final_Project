@@ -318,9 +318,6 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 21eb7503d1b2d02409f3cf0b841e75bc, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 748465612}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 21eb7503d1b2d02409f3cf0b841e75bc, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 748465613}
     - targetCorrespondingSourceObject: {fileID: 2819327905407588195, guid: 21eb7503d1b2d02409f3cf0b841e75bc, type: 3}
       insertIndex: -1
@@ -570,22 +567,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 21eb7503d1b2d02409f3cf0b841e75bc, type: 3}
   m_PrefabInstance: {fileID: 436304799}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &748465612
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 748465610}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 866b4632235101d42b482e8c567ab31d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WeaponHitbox
-  damage: 25
-  damageableLayer:
-    serializedVersion: 2
-    m_Bits: 128
 --- !u!65 &748465613
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -603,7 +584,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 15, y: 5, z: 15}
   m_Center: {x: 0, y: -0.00000006521806, z: -7.142451}
@@ -718,7 +699,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1967863975}
-  - component: {fileID: 1967863976}
   m_Layer: 0
   m_Name: GroundCheck
   m_TagString: Untagged
@@ -741,22 +721,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2062728681}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1967863976
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1967863974}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 866b4632235101d42b482e8c567ab31d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WeaponHitbox
-  damage: 25
-  damageableLayer:
-    serializedVersion: 2
-    m_Bits: 128
 --- !u!1 &2062728679 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 97ada40f57d401540b8eafeeba1f0e9c, type: 3}
@@ -794,7 +758,7 @@ MonoBehaviour:
   groundCheck: {fileID: 1967863975}
   groundCheckRadius: 0.2
   animator: {fileID: 2062728680}
-  weaponHitbox: {fileID: 748465612}
+  weaponHitbox: {fileID: 436304805}
   attackAnimationNames:
   - Attack1
   - Attack2
