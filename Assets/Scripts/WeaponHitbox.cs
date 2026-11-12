@@ -50,6 +50,7 @@ public class WeaponHitbox : MonoBehaviour
                     alreadyHitTargets.Add(damageable);
                     Vector3 hitPoint = other.ClosestPoint(transform.position);
                     damageable.TakeDamage(damage, hitPoint);
+                    Debug.Log("Hit registered on parent of: " + other.gameObject.name);
                 }
             }
         }

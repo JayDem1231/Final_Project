@@ -81883,7 +81883,7 @@ AnimationClip:
   m_HasMotionFloatCurves: 0
   m_Events:
   - time: 0
-    functionName: AnimationEvent_EnableHitBox
+    functionName: AnimationEvent_EnableHitbox
     data: 
     objectReferenceParameter: {fileID: 919132149155446097, guid: 97ada40f57d401540b8eafeeba1f0e9c, type: 3}
     floatParameter: 0
@@ -81896,7 +81896,7 @@ AnimationClip:
     floatParameter: 0
     intParameter: 0
     messageOptions: 0
-  - time: 2
+  - time: 1.1666666
     functionName: AnimationEvent_AttackFinished
     data: 
     objectReferenceParameter: {fileID: 919132149155446097, guid: 97ada40f57d401540b8eafeeba1f0e9c, type: 3}
