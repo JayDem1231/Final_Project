@@ -204,8 +204,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8548441}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.0010361937, y: 0.9365241, z: -0.35059318, w: -0.0024579784}
-  m_LocalPosition: {x: 1.0204086, y: 5.522624, z: 5.55447}
+  m_LocalRotation: {x: -0.35087574, y: 0.0013162491, z: -0.000027970615, w: -0.93642116}
+  m_LocalPosition: {x: 0.8088114, y: 9.295658, z: -12.394712}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -818,7 +818,7 @@ MonoBehaviour:
   moveSpeed: 6
   rotationSpeed: 15
   gravity: -9.81
-  jumpHeight: 1.5
+  jumpHeight: 4
   groundMask:
     serializedVersion: 2
     m_Bits: 64

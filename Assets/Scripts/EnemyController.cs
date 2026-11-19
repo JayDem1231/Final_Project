@@ -1,3 +1,5 @@
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -11,14 +13,25 @@ public class EnemyController : MonoBehaviour, IDamageable
     [SerializeField] private NavMeshAgent agent;
     [SerializeField] private Transform playerTransform;
     [SerializeField] private float chaseRange = 10f;
+    [SerializeField] private float attackRange = 2.2f;
+    [SerializeField] private float attackCooldown = 1.5f;
+    private float lastAttackTime = -999f;
 
     [Header("Wandering Settings")]
-    [SerializeField] private float wanderRadius = 7f;   // How far they can roam from their current spot
-    [SerializeField] private float wanderTimer = 4f;   // How often they pick a new spot to walk to
+    [SerializeField] private float wanderRadius = 7f;
+    [SerializeField] private float wanderTimer = 4f;
     private float timer;
+
+    [Header("Hit Flash")]
+    [SerializeField] private Color hitFlashColor = Color.red;
+    [SerializeField] private float flashDuration = 0.12f;
+    private readonly List<Renderer> renderers = new List<Renderer>();
+    private readonly List<Color[]> originalColors = new List<Color[]>();
+    private Coroutine flashCoroutine;
 
     [Header("References & Animations")]
     [SerializeField] private Animator animator;
+    [SerializeField] private string attackAnimationTrigger = "Attack";
     [SerializeField] private string hitAnimationTrigger = "Hit";
     [SerializeField] private string deathAnimationTrigger = "Death";
 
@@ -27,6 +40,7 @@ public class EnemyController : MonoBehaviour, IDamageable
     private void Awake()
     {
         currentHealth = maxHealth;
+
         if (agent == null) agent = GetComponent<NavMeshAgent>();
         if (animator == null) animator = GetComponent<Animator>();
 
@@ -36,24 +50,59 @@ public class EnemyController : MonoBehaviour, IDamageable
             if (player != null) playerTransform = player.transform;
         }
 
-        timer = wanderTimer; // Initialize timer so they pick a spot right away
+        timer = wanderTimer;
+        CacheRenderers();
+    }
+
+    private void CacheRenderers()
+    {
+        renderers.Clear();
+        originalColors.Clear();
+
+        GetComponentsInChildren(true, renderers);
+        foreach (Renderer rend in renderers)
+        {
+            Material[] mats = rend.materials;
+            Color[] colors = new Color[mats.Length];
+            for (int i = 0; i < mats.Length; i++)
+            {
+                colors[i] = mats[i].HasProperty("_Color") ? mats[i].color : Color.white;
+            }
+            originalColors.Add(colors);
+        }
     }
 
     private void Update()
     {
-        if (isDead || playerTransform == null) return;
+        if (isDead || playerTransform == null || agent == null || !agent.enabled) return;
 
         float distanceToPlayer = Vector3.Distance(transform.position, playerTransform.position);
 
-        if (distanceToPlayer <= chaseRange)
+        if (distanceToPlayer <= attackRange)
+        {
+            // --- ATTACK STATE ---
+            agent.isStopped = true;
+            FacePlayer();
+
+            if (Time.time >= lastAttackTime + attackCooldown)
+            {
+                lastAttackTime = Time.time;
+                if (animator != null && !string.IsNullOrEmpty(attackAnimationTrigger))
+                {
+                    animator.SetTrigger(attackAnimationTrigger);
+                }
+            }
+        }
+        else if (distanceToPlayer <= chaseRange)
         {
             // --- CHASE STATE ---
-            agent.SetDestination(playerTransform.position);
             agent.isStopped = false;
+            agent.SetDestination(playerTransform.position);
         }
         else
         {
             // --- WANDER STATE ---
+            agent.isStopped = false;
             timer += Time.deltaTime;
             if (timer >= wanderTimer)
             {
@@ -61,18 +110,26 @@ public class EnemyController : MonoBehaviour, IDamageable
                 agent.SetDestination(newPos);
                 timer = 0f;
             }
-            agent.isStopped = false;
         }
 
-        // Feed agent's actual movement speed into the Animator Blend Tree ("Speed")
         if (animator != null)
         {
-            float currentSpeed = agent.velocity.magnitude;
+            float currentSpeed = agent.isStopped ? 0f : agent.velocity.magnitude;
             animator.SetFloat("Speed", currentSpeed);
         }
     }
 
-    // Helper method to find a random walkable point on the NavMesh
+    private void FacePlayer()
+    {
+        Vector3 direction = playerTransform.position - transform.position;
+        direction.y = 0f;
+        if (direction.sqrMagnitude > 0.001f)
+        {
+            Quaternion targetRotation = Quaternion.LookRotation(direction);
+            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * 10f);
+        }
+    }
+
     private Vector3 RandomNavSphere(Vector3 origin, float dist, int layermask)
     {
         Vector3 randDirection = Random.insideUnitSphere * dist;
@@ -87,7 +144,7 @@ public class EnemyController : MonoBehaviour, IDamageable
         if (isDead) return;
 
         currentHealth -= damageAmount;
-        Debug.Log($"{gameObject.name} took {damageAmount} damage! Current Health: {currentHealth}");
+        TriggerHitFlash();
 
         if (currentHealth <= 0)
         {
@@ -102,11 +159,63 @@ public class EnemyController : MonoBehaviour, IDamageable
         }
     }
 
+    private void TriggerHitFlash()
+    {
+        if (flashCoroutine != null)
+        {
+            StopCoroutine(flashCoroutine);
+        }
+        flashCoroutine = StartCoroutine(HitFlashRoutine());
+    }
+
+    private IEnumerator HitFlashRoutine()
+    {
+        for (int i = 0; i < renderers.Count; i++)
+        {
+            if (renderers[i] == null) continue;
+            Material[] mats = renderers[i].materials;
+            for (int j = 0; j < mats.Length; j++)
+            {
+                if (mats[j].HasProperty("_Color"))
+                {
+                    mats[j].color = hitFlashColor;
+                }
+            }
+        }
+
+        yield return new WaitForSeconds(flashDuration);
+
+        RestoreOriginalColors();
+        flashCoroutine = null;
+    }
+
+    private void RestoreOriginalColors()
+    {
+        for (int i = 0; i < renderers.Count; i++)
+        {
+            if (renderers[i] == null) continue;
+            Material[] mats = renderers[i].materials;
+            for (int j = 0; j < mats.Length && j < originalColors[i].Length; j++)
+            {
+                if (mats[j].HasProperty("_Color"))
+                {
+                    mats[j].color = originalColors[i][j];
+                }
+            }
+        }
+    }
+
     private void Die()
     {
         isDead = true;
-        if (agent != null) agent.isStopped = true;
-        if (agent != null) agent.enabled = false;
+        if (flashCoroutine != null) StopCoroutine(flashCoroutine);
+        RestoreOriginalColors();
+
+        if (agent != null)
+        {
+            agent.isStopped = true;
+            agent.enabled = false;
+        }
 
         if (animator != null && !string.IsNullOrEmpty(deathAnimationTrigger))
         {
