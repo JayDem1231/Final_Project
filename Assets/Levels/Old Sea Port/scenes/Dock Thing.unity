@@ -19082,7 +19082,7 @@ GameObject:
   - component: {fileID: 1295394288}
   - component: {fileID: 1295394290}
   m_Layer: 0
-  m_Name: Camera
+  m_Name: MainCamera
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -20773,6 +20773,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Armature
       objectReference: {fileID: 0}
+    - target: {fileID: 5107606249847445729, guid: 08456978c93a3004bb16906d92f5e033, type: 3}
+      propertyPath: mainCamera
+      value: 
+      objectReference: {fileID: 1295394289}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

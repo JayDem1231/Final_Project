@@ -28,6 +28,8 @@ public class ComboController : MonoBehaviour
     private bool isAttacking = false;
     private float lastAttackTime;
 
+    public Camera mainCamera;
+
     private void Awake()
     {
         controller = GetComponent<CharacterController>();
@@ -55,7 +57,13 @@ public class ComboController : MonoBehaviour
         float moveX = Input.GetAxis("Horizontal");
         float moveZ = Input.GetAxis("Vertical");
 
-        Vector3 moveDir = new Vector3(moveX, 0f, moveZ).normalized;
+        Vector3 cameraForward = mainCamera.transform.forward;
+        Vector3 cameraRight = mainCamera.transform.right;
+
+        cameraForward.Normalize();
+        cameraRight.Normalize();
+
+        Vector3 moveDir = (moveX * cameraRight + moveZ * cameraForward).normalized;
 
         if (moveDir.magnitude >= 0.1f)
         {
