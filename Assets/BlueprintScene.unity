@@ -897,6 +897,18 @@ PrefabInstance:
       value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 1592197486489872769, guid: 34d981ecdebe8284b9b470b555757a54, type: 3}
+      propertyPath: hitFlashColor.b
+      value: 0.381132
+      objectReference: {fileID: 0}
+    - target: {fileID: 1592197486489872769, guid: 34d981ecdebe8284b9b470b555757a54, type: 3}
+      propertyPath: hitFlashColor.g
+      value: 0.29715055
+      objectReference: {fileID: 0}
+    - target: {fileID: 1592197486489872769, guid: 34d981ecdebe8284b9b470b555757a54, type: 3}
+      propertyPath: hitFlashColor.r
+      value: 0.20926301
+      objectReference: {fileID: 0}
+    - target: {fileID: 1592197486489872769, guid: 34d981ecdebe8284b9b470b555757a54, type: 3}
       propertyPath: playerTransform
       value: 
       objectReference: {fileID: 2062728681}
@@ -1124,6 +1136,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 7
       objectReference: {fileID: 0}
+    - target: {fileID: 9002840730662349142, guid: 34d981ecdebe8284b9b470b555757a54, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 9170055141635029027, guid: 34d981ecdebe8284b9b470b555757a54, type: 3}
       propertyPath: m_Layer
       value: 7
@@ -1141,6 +1157,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1843078307822649561, guid: debffbe9ab70d5244a92c237e6db4751, type: 3}
+      propertyPath: hitFlashColor.b
+      value: 0.23228908
+      objectReference: {fileID: 0}
+    - target: {fileID: 1843078307822649561, guid: debffbe9ab70d5244a92c237e6db4751, type: 3}
+      propertyPath: hitFlashColor.g
+      value: 0.29964137
+      objectReference: {fileID: 0}
+    - target: {fileID: 1843078307822649561, guid: debffbe9ab70d5244a92c237e6db4751, type: 3}
+      propertyPath: hitFlashColor.r
+      value: 0.3283019
+      objectReference: {fileID: 0}
     - target: {fileID: 1843078307822649561, guid: debffbe9ab70d5244a92c237e6db4751, type: 3}
       propertyPath: playerTransform
       value: 
