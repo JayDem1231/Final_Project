@@ -637,6 +637,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: StarFish(Updated)
       objectReference: {fileID: 0}
+    - target: {fileID: 5827964235745669157, guid: 999523165cb1b6f40aff187ada6ac9cf, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
