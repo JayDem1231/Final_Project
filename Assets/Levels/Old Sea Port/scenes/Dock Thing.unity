@@ -20822,6 +20822,22 @@ PrefabInstance:
       propertyPath: mainCamera
       value: 
       objectReference: {fileID: 1295394289}
+    - target: {fileID: 7287783361815033454, guid: 08456978c93a3004bb16906d92f5e033, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: faabe0c464844dc4ebb2dbffef12d6a4, type: 2}
+    - target: {fileID: 7287783361815033454, guid: 08456978c93a3004bb16906d92f5e033, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: faabe0c464844dc4ebb2dbffef12d6a4, type: 2}
+    - target: {fileID: 7287783361815033454, guid: 08456978c93a3004bb16906d92f5e033, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 18c84623ff609094390d149b6b8b128e, type: 2}
+    - target: {fileID: 8723880598988460042, guid: 08456978c93a3004bb16906d92f5e033, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 1320471abaa2e1948aac92ac288b9797, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
