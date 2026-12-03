@@ -81882,7 +81882,7 @@ AnimationClip:
   m_HasGenericRootTransform: 0
   m_HasMotionFloatCurves: 0
   m_Events:
-  - time: 0
+  - time: 0.06666667
     functionName: AnimationEvent_EnableHitbox
     data: 
     objectReferenceParameter: {fileID: 919132149155446097, guid: 97ada40f57d401540b8eafeeba1f0e9c, type: 3}
