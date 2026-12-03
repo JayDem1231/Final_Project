@@ -5,6 +5,10 @@ using UnityEngine.AI;
 
 public class BossController : MonoBehaviour, IDamageable
 {
+    [Header("Cutscene Entrance")]
+    [SerializeField] private bool waitForCutscene = true;
+    private bool isActivated = false;
+
     [Header("Stats")]
     [SerializeField] private float maxHealth = 500f;
     private float currentHealth;
@@ -41,6 +45,7 @@ public class BossController : MonoBehaviour, IDamageable
     [SerializeField] private string speedParam = "Speed";
     [SerializeField] private string deathTrigger = "Death";
 
+    
     // State tracking
     private bool isDead = false;
     private bool isPerformingCombo = false;
@@ -51,10 +56,16 @@ public class BossController : MonoBehaviour, IDamageable
     private void Awake()
     {
         currentHealth = maxHealth;
+        isActivated = !waitForCutscene;
 
         if (agent == null) agent = GetComponent<NavMeshAgent>();
         if (animator == null) animator = GetComponentInChildren<Animator>();
 
+        if (waitForCutscene)
+        {
+            if (agent != null) agent.enabled = false;
+            gameObject.SetActive(false); // Hidden in the sky/off-arena until cutscene starts
+        }
         if (playerTransform == null)
         {
             GameObject player = GameObject.FindGameObjectWithTag("Player");
@@ -95,7 +106,8 @@ public class BossController : MonoBehaviour, IDamageable
 
     private void Update()
     {
-        if (isDead || playerTransform == null || agent == null || !agent.enabled) return;
+        if (!isActivated || isDead || playerTransform == null || agent == null || !agent.enabled) return;
+        //if (isDead || playerTransform == null || agent == null || !agent.enabled) return;
 
         float distanceToPlayer = Vector3.Distance(transform.position, playerTransform.position);
 
@@ -329,5 +341,15 @@ public class BossController : MonoBehaviour, IDamageable
         if (col != null) col.enabled = false;
 
         Destroy(gameObject, 4f);
+    }
+
+    public void ActivateBossAfterCutscene()
+    {
+        isActivated = true;
+        if (agent != null)
+        {
+            agent.enabled = true;
+            agent.isStopped = false;
+        }
     }
 }
