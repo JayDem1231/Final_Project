@@ -111,6 +111,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 64b2863165aa5974e81c9d726200003c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossController
+  waitForCutscene: 1
   maxHealth: 500
   agent: {fileID: 8730413764290275283}
   playerTransform: {fileID: 0}
@@ -172,8 +173,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 4.651002, y: 6.3927526, z: 3.1609285}
+  m_Center: {x: -0.054484736, y: 2.696377, z: 1.0804642}
 --- !u!1 &5018618924087434443 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 635547659545568360, guid: 055d3fd7bd3901042a44bb13f3160e0e, type: 3}
