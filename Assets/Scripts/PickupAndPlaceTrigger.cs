@@ -84,5 +84,10 @@ public class PickupAndPlaceTrigger : MonoBehaviour
         {
             bossCutscene.PlayEntranceCutscene();
         }
+
+        if (QuestManager.Instance != null)
+        {
+            QuestManager.Instance.AdvanceQuest(); // Advances from "Place the relic" -> "Defeat the boss"
+        }
     }
 }

@@ -57,6 +57,9 @@ public class BossEntranceCutscene : MonoBehaviour
 
     private IEnumerator CutsceneRoutine()
     {
+        // At the start of CutsceneRoutine():
+        if (QuestManager.Instance != null) QuestManager.Instance.SetQuestPanelVisible(false);
+
         SetPlayerControlEnabled(false);
         SetCutsceneCameraActive(true);
 
@@ -124,6 +127,9 @@ public class BossEntranceCutscene : MonoBehaviour
 
         SetCutsceneCameraActive(false);
         SetPlayerControlEnabled(true);
+
+        // At the end of CutsceneRoutine(), right after realBossController activates:
+        if (QuestManager.Instance != null) QuestManager.Instance.SetQuestPanelVisible(true);
     }
 
     private void SetCutsceneCameraActive(bool active)

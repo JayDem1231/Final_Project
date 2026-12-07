@@ -45,12 +45,19 @@ public class BossController : MonoBehaviour, IDamageable
     [SerializeField] private string speedParam = "Speed";
     [SerializeField] private string deathTrigger = "Death";
 
-    
+    [Header("Boss Audio")]
+    [SerializeField] private AudioSource bossAudioSource;
+    [SerializeField] private AudioClip secondAttackSFX;
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip soundClip;
+
+
     // State tracking
     private bool isDead = false;
     private bool isPerformingCombo = false;
     private bool canContinueCombo = false;
     private int currentComboIndex = 0;
+    private int currentComboStep = 0;
     private float nextAllowedComboTime = 0f;
 
     private void Awake()
@@ -178,6 +185,14 @@ public class BossController : MonoBehaviour, IDamageable
     {
         if (isDead || weaponHitbox == null) return;
         weaponHitbox.enabled = true;
+
+        if (weaponHitbox != null)
+            weaponHitbox.enabled = true;
+
+        //if (currentComboStep == 2 && bossAudioSource != null && secondAttackSFX != null)
+        //{
+            //bossAudioSource.PlayOneShot(secondAttackSFX);
+        //}
     }
 
     /// <summary>
@@ -206,6 +221,12 @@ public class BossController : MonoBehaviour, IDamageable
         float distanceToPlayer = Vector3.Distance(transform.position, playerTransform.position);
         bool playerStillInRange = distanceToPlayer <= (attackRange + 1.5f);
 
+        //
+        if (currentComboStep == 2 && bossAudioSource != null && secondAttackSFX != null)
+        {
+            bossAudioSource.PlayOneShot(secondAttackSFX);
+        }
+        //
         if (hasMoreSteps && playerStillInRange)
         {
             TriggerComboStep(currentComboIndex);
@@ -319,9 +340,15 @@ public class BossController : MonoBehaviour, IDamageable
 
     private void Die()
     {
+        if (isDead) return;
         isDead = true;
         isPerformingCombo = false;
         DisableHitbox();
+
+        if (QuestManager.Instance != null)
+        {
+            QuestManager.Instance.AdvanceQuest(); // Advances from "Defeat the boss" -> next quest!
+        }
 
         if (flashCoroutine != null) StopCoroutine(flashCoroutine);
         RestoreOriginalColors();
@@ -335,6 +362,7 @@ public class BossController : MonoBehaviour, IDamageable
         if (animator != null && !string.IsNullOrEmpty(deathTrigger))
         {
             animator.SetTrigger(deathTrigger);
+            audioSource.PlayOneShot(soundClip);
         }
 
         Collider col = GetComponent<Collider>();

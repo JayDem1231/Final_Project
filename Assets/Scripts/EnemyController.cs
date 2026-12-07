@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.Audio;
 
 public class EnemyController : MonoBehaviour, IDamageable
 {
@@ -34,6 +35,10 @@ public class EnemyController : MonoBehaviour, IDamageable
     [SerializeField] private string attackAnimationTrigger = "Attack";
     [SerializeField] private string hitAnimationTrigger = "Hit";
     [SerializeField] private string deathAnimationTrigger = "Death";
+
+    [Header("Audio")]
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip soundClip;
 
     private bool isDead = false;
 
@@ -90,6 +95,7 @@ public class EnemyController : MonoBehaviour, IDamageable
                 if (animator != null && !string.IsNullOrEmpty(attackAnimationTrigger))
                 {
                     animator.SetTrigger(attackAnimationTrigger);
+                    audioSource.PlayOneShot(soundClip);
                 }
             }
         }
