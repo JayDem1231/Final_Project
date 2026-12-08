@@ -1,11 +1,12 @@
+using UnityEditor.Overlays;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class GameOverManager : MonoBehaviour
 {
-    [Header("UI & Gameplay References")]
+    [Header("UI & Player References")]
     [SerializeField] private GameObject gameOverPanel;
-    [SerializeField] private ComboController playerComboController;
+    //[SerializeField] private ComboController playerComboController;
     [SerializeField] private bool pauseGameOnDeath = true;
 
     private bool isGameOver = false;
@@ -23,9 +24,6 @@ public class GameOverManager : MonoBehaviour
         if (isGameOver) return;
         isGameOver = true;
 
-        if (playerComboController != null)
-            playerComboController.enabled = false;
-
         if (gameOverPanel != null)
             gameOverPanel.SetActive(true);
 
@@ -39,12 +37,6 @@ public class GameOverManager : MonoBehaviour
     public void RestartScene()
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
-    }
-
-    public void ReturnToTitleScreen(string titleSceneName)
-    {
-        Time.timeScale = 1f;
-        SceneManager.LoadScene(titleSceneName);
+        SceneManager.LoadScene(1);
     }
 }
